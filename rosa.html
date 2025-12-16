@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosa para Beca 💖</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: #1a1d2e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            overflow: hidden;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: white;
+            position: relative;
+        }
+
+        /* Partículas de fundo */
+        .particula-fundo {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: flutuar 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes flutuar {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .rosa-container {
+            position: relative;
+            width: 200px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            animation: respirar 4s ease-in-out infinite;
+            transform-origin: center bottom;
+            filter: drop-shadow(0 10px 30px rgba(236, 72, 153, 0.4));
+        }
+
+        .crescimento-especial {
+            animation: crescerEspecial 3s ease-out, respirar 4s ease-in-out infinite;
+        }
+
+        @keyframes respirar {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes crescerEspecial {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .terra { width: 120px; height: 40px; background: #8B4513; border-radius: 60px 60px 20px 20px; position: absolute; bottom: 0; z-index: 1; }
+
+        .caule { width: 12px; height: 180px; background: linear-gradient(to bottom, #4ade80, #22c55e); border-radius: 6px; position: absolute; bottom: 35px; left: 50%; transform: translateX(-50%); z-index: 2; }
+
+        .folha { position: absolute; background: #22c55e; border-radius: 50% 10% 50% 10%; }
+        .folha-1 { width: 28px; height: 18px; left: -25px; top: 120px; }
+        .folha-2 { width: 28px; height: 18px; right: -25px; top: 120px; }
+        .folha-3 { width: 24px; height: 15px; left: -22px; top: 80px; }
+        .folha-4 { width: 24px; height: 15px; right: -22px; top: 80px; }
+
+        .rosa { position: absolute; bottom: 200px; left: 50%; transform: translateX(-50%); width: 100px; height: 80px; z-index: 3; }
+
+        .petala { position: absolute; background: linear-gradient(135deg, #ec4899, #be185d); border-radius: 50% 50% 50% 10%; }
+        .petala-1 { width: 35px; height: 55px; top: 5px; left: 32px; }
+        .petala-2 { width: 38px; height: 58px; top: 8px; left: 15px; }
+        .petala-3 { width: 38px; height: 58px; top: 8px; right: 15px; }
+        .petala-4 { width: 32px; height: 52px; top: 15px; left: 5px; }
+        .petala-5 { width: 32px; height: 52px; top: 15px; right: 5px; }
+
+        .petala-interna { position: absolute; background: linear-gradient(135deg, #f472b6, #ec4899); border-radius: 50% 50% 50% 20%; }
+        .petala-interna-1 { width: 22px; height: 35px; top: 20px; left: 39px; }
+        .petala-interna-2 { width: 20px; height: 32px; top: 25px; left: 28px; }
+        .petala-interna-3 { width: 20px; height: 32px; top: 25px; right: 28px; }
+
+        .centro-rosa { position: absolute; width: 12px; height: 12px; background: linear-gradient(135deg, #fbbf24, #f59e0b); border-radius: 50%; top: 35px; left: 50%; transform: translateX(-50%); }
+
+        .contador {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            padding: 16px 32px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        .contador.cresceu {
+            background: rgba(236, 72, 153, 0.4);
+            transform: translateX(-50%) scale(1.1);
+            border-color: rgba(236, 72, 153, 0.6);
+        }
+        .contador span {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .icone-canto {
+            position: absolute;
+            bottom: 32px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            font-size: 24px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+        .icone-esquerda {
+            left: 32px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .icone-esquerda:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .icone-direita {
+            right: 32px;
+            background: linear-gradient(135deg, #ec4899, #be185d);
+            cursor: pointer;
+        }
+        .icone-direita:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 8px 24px rgba(236, 72, 153, 0.6);
+        }
+
+        .coracao-flutuante { position: fixed; font-size: 2rem; animation: voarCoracao 3s ease-out forwards; }
+
+        @keyframes voarCoracao { 0% { opacity: 1; transform: translateY(0) scale(0); } 100% { opacity: 0; transform: translateY(-400px) scale(1.5); } }
+
+        .particulas-crescimento { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .particula { position: absolute; font-size: 1.5rem; animation: explodirParticula 3s ease-out forwards; }
+        @keyframes explodirParticula { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.5); } }
+
+        /* Mensagem inicial com efeito máquina de escrever */
+        .mensagem-inicial {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.95), rgba(190, 24, 93, 0.95));
+            padding: 35px 30px;
+            border-radius: 25px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            line-height: 1.8;
+            max-width: 90%;
+            z-index: 10;
+            box-shadow: 0 0 40px rgba(236,72,153,0.8), 0 0 80px rgba(236,72,153,0.4);
+            white-space: pre-wrap;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Partículas de fundo -->
+<script>
+    for(let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.className = 'particula-fundo';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDelay = Math.random() * 20 + 's';
+        p.style.animationDuration = (15 + Math.random() * 10) + 's';
+        document.body.appendChild(p);
+    }
+</script>
+
+<div class="rosa-container" id="rosaContainer">
+    <div class="terra"></div>
+
+    <div class="caule">
+        <div class="folha folha-1"></div>
+        <div class="folha folha-2"></div>
+        <div class="folha folha-3"></div>
+        <div class="folha folha-4"></div>
+    </div>
+
+    <div class="rosa">
+        <div class="petala petala-1"></div>
+        <div class="petala petala-2"></div>
+        <div class="petala petala-3"></div>
+        <div class="petala petala-4"></div>
+        <div class="petala petala-5"></div>
+
+        <div class="petala-interna petala-interna-1"></div>
+        <div class="petala-interna petala-interna-2"></div>
+        <div class="petala-interna petala-interna-3"></div>
+
+        <div class="centro-rosa"></div>
+    </div>
+
+    <div class="particulas-crescimento" id="particulas" style="display:none;">
+        <div class="particula" style="--x:-80px;--y:-60px;">✨</div>
+        <div class="particula" style="--x:80px;--y:-40px;">💖</div>
+        <div class="particula" style="--x:-60px;--y:70px;">🌟</div>
+        <div class="particula" style="--x:90px;--y:80px;">💕</div>
+    </div>
+</div>
+
+<div class="contador" id="contador">
+    <span id="diasTexto">0 dias juntos</span>
+    <span id="novoDia" style="display:none; color:#f9a8d4; margin-left:8px;">+1 💕</span>
+</div>
+
+<div class="icone-canto icone-esquerda">📩</div>
+<div class="icone-canto icone-direita" id="botaoCoracao">💖</div>
+
+<!-- Mensagem inicial -->
+<div class="mensagem-inicial" id="mensagemInicial"></div>
+
+<script>
+    let diasJuntos = 0;
+    let avisadoMesversario = false;
+
+    // Texto grande da mensagem
+    const mensagem = `Oi amorr da minha vida! 💖
+
+Estamos quase completando 1 mês juntos e isso me deixa super feliz. 
+Eu gosto muito de você, e eu amo isso! Eu amo seu jeito, eu amo tudo em você. 
+Você é perfeita, incrível, e me faz querer ser cada dia melhor.
+
+Não vejo a hora de nós nos casar e construir uma vida linda juntos. 
+Cada momento com você é Maravilhoso, e eu sou muito grato por te ter na minha vida.
+
+Eu te amo, meu amor, de todo o coração! 💕`;
+
+    // Função para efeito máquina de escrever
+    function escreverMensagem(elemento, texto, indice = 0) {
+        if (indice < texto.length) {
+            elemento.textContent += texto.charAt(indice);
+            indice++;
+            setTimeout(() => escreverMensagem(elemento, texto, indice), 50);
+        } else {
+            setTimeout(() => {
+                elemento.style.transition = "opacity 1s";
+                elemento.style.opacity = 0;
+                setTimeout(() => elemento.remove(), 1000);
+            }, 8000);
+        }
+    }
+
+    function calcularDias() {
+        const inicioNamero = new Date("2025-11-20");
+        const hoje = new Date();
+        inicioNamero.setHours(0,0,0,0);
+        hoje.setHours(0,0,0,0);
+
+        const diff = hoje - inicioNamero;
+        const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+        const diasAnt = diasJuntos;
+        diasJuntos = dias;
+
+        document.getElementById("diasTexto").textContent = `${dias} dias juntos`;
+
+        checarMesversario(hoje);
+
+        if (dias > diasAnt && diasAnt > 0) {
+            mostrarCrescimento();
+        }
+    }
+
+    function checarMesversario(hoje) {
+        if (hoje.getDate() === 19 && hoje.getMonth() + 1 === 12 && !avisadoMesversario) {
+            avisadoMesversario = true;
+            mostrarMesversario();
+        }
+    }
+
+    function mostrarMesversario() {
+        const rosa = document.getElementById("rosaContainer");
+        const contador = document.getElementById("contador");
+        const particulas = document.getElementById("particulas");
+
+        rosa.classList.add("crescimento-especial");
+        particulas.style.display = "block";
+        contador.classList.add("cresceu");
+
+        const msg = document.createElement("div");
+        msg.innerHTML = "🎉💖 Feliz 1 mês, meu amor! 💖🎉";
+        msg.style.position = "fixed";
+        msg.style.top = "20px";
+        msg.style.left = "50%";
+        msg.style.transform = "translateX(-50%)";
+        msg.style.fontSize = "22px";
+        msg.style.color = "pink";
+        msg.style.fontWeight = "bold";
+        msg.style.textShadow = "0 0 10px hotpink";
+        document.body.appendChild(msg);
+
+        criarCoracoes();
+
+        setTimeout(() => {
+            rosa.classList.remove("crescimento-especial");
+            particulas.style.display = "none";
+            contador.classList.remove("cresceu");
+            msg.remove();
+        }, 4000);
+    }
+
+    function mostrarCrescimento() {
+        const rosa = document.getElementById("rosaContainer");
+        const contador = document.getElementById("contador");
+        const novoDia = document.getElementById("novoDia");
+        const particulas = document.getElementById("particulas");
+
+        rosa.classList.add("crescimento-especial");
+        contador.classList.add("cresceu");
+        novoDia.style.display = "inline";
+        particulas.style.display = "block";
+
+        setTimeout(() => {
+            rosa.classList.remove("crescimento-especial");
+            contador.classList.remove("cresceu");
+            novoDia.style.display = "none";
+            particulas.style.display = "none";
+        }, 3000);
+    }
+
+    function criarCoracoes() {
+        for (let i = 0; i < 10; i++) {
+            const c = document.createElement("div");
+            c.className = "coracao-flutuante";
+            c.textContent = "💖";
+            c.style.left = Math.random() * window.innerWidth + "px";
+            c.style.top = window.innerHeight - 80 + "px";
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 3000);
+        }
+    }
+
+    document.getElementById("botaoCoracao").addEventListener("click", criarCoracoes);
+
+    calcularDias();
+    setInterval(calcularDias, 60000);
+
+    // Mostrar mensagem inicial com efeito máquina de escrever
+    window.addEventListener("load", () => {
+        const elementoMensagem = document.getElementById("mensagemInicial");
+        escreverMensagem(elementoMensagem, mensagem);
+
+        // Criar corações flutuantes enquanto a mensagem aparece
+        const coracoesInterval = setInterval(criarCoracoes, 400);
+        setTimeout(() => clearInterval(coracoesInterval), 9000);
+    });
+</script>
+
+</body>
+</html>
